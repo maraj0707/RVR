@@ -10,7 +10,7 @@ html{scrollbar-width:none;-ms-overflow-style:none;background:var(--ink)}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}
 body{height:800vh;background:var(--ink);color:var(--bone);font-family:'DM Sans',system-ui,sans-serif}
 .stage{position:fixed;inset:0;overflow:hidden;perspective:1100px;perspective-origin:50% 55%;background:var(--ink)}
-.world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.world{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(7,11,26,.75) 100%)}
 .portal{position:absolute;left:50%;top:50%;width:46vw;height:30vw;max-height:60vh;border:2px solid var(--lime);border-radius:4px;box-shadow:0 0 40px rgba(200,240,106,.35),inset 0 0 40px rgba(200,240,106,.15);transform:translate(-50%,-50%) translateZ(0);opacity:0;pointer-events:none}
@@ -27,8 +27,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.hint i{animation:none}}
 </style></head><body>
 <div class="load" id="load"><b>REVERE</b><div class="bar"><div id="bf"></div></div><span id="lp">Loading the studio… 0%</span></div>
-<div class="stage" id="stage"><div class="world" id="world">
-<canvas id="c"></canvas><div class="vig"></div><div class="portal" id="portal"></div>
+<div class="stage" id="stage"><canvas id="c"></canvas><div class="vig"></div><div class="world" id="world">
+<div class="portal" id="portal"></div>
 <section class="slab" data-a=".00" data-b=".13"><h2>Step inside the garage.</h2><p>Scroll to roll up the shutter and walk the studio floor.</p></section>
 <section class="slab" data-a=".35" data-b=".47"><h2>Come on in.</h2><p>Every wall here is a project we built for a client.</p></section>
 <section class="slab" data-a=".51" data-b=".65"><h2>Experiences</h2><p>Live activations and brand moments people line up for.</p></section>
@@ -36,28 +36,27 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <section class="slab" data-a=".84" data-b="1.01"><h2>Build</h2><p>Custom fabrication that turns the idea into an object you can hold.</p></section>
 </div></div>
 <div class="hint" id="hint"><span>Scroll to enter</span><i></i></div>
-<script>var FR=["frames/f_001.webp", "frames/f_002.webp", "frames/f_003.webp", "frames/f_004.webp", "frames/f_005.webp", "frames/f_006.webp", "frames/f_007.webp", "frames/f_008.webp", "frames/f_009.webp", "frames/f_010.webp", "frames/f_011.webp", "frames/f_012.webp", "frames/f_013.webp", "frames/f_014.webp", "frames/f_015.webp", "frames/f_016.webp", "frames/f_017.webp", "frames/f_018.webp", "frames/f_019.webp", "frames/f_020.webp", "frames/f_021.webp", "frames/f_022.webp", "frames/f_023.webp", "frames/f_024.webp", "frames/f_025.webp", "frames/f_026.webp", "frames/f_027.webp", "frames/f_028.webp", "frames/f_029.webp", "frames/f_030.webp", "frames/f_031.webp", "frames/f_032.webp", "frames/f_033.webp", "frames/f_034.webp", "frames/f_035.webp", "frames/f_036.webp", "frames/f_037.webp", "frames/f_038.webp", "frames/f_039.webp", "frames/f_040.webp", "frames/f_041.webp", "frames/f_042.webp", "frames/f_043.webp", "frames/f_044.webp", "frames/f_045.webp", "frames/f_046.webp", "frames/f_047.webp", "frames/f_048.webp", "frames/f_049.webp", "frames/f_050.webp", "frames/f_051.webp", "frames/f_052.webp", "frames/f_053.webp", "frames/f_054.webp", "frames/f_055.webp", "frames/f_056.webp", "frames/f_057.webp", "frames/f_058.webp", "frames/f_059.webp", "frames/f_060.webp", "frames/f_061.webp", "frames/f_062.webp", "frames/f_063.webp", "frames/f_064.webp", "frames/f_065.webp", "frames/f_066.webp", "frames/f_067.webp", "frames/f_068.webp", "frames/f_069.webp", "frames/f_070.webp", "frames/f_071.webp", "frames/f_072.webp", "frames/f_073.webp", "frames/f_074.webp", "frames/f_075.webp", "frames/f_076.webp", "frames/f_077.webp", "frames/f_078.webp", "frames/f_079.webp", "frames/f_080.webp", "frames/f_081.webp", "frames/f_082.webp", "frames/f_083.webp", "frames/f_084.webp", "frames/f_085.webp", "frames/f_086.webp", "frames/f_087.webp", "frames/f_088.webp", "frames/f_089.webp", "frames/f_090.webp", "frames/f_091.webp", "frames/f_092.webp", "frames/f_093.webp", "frames/f_094.webp", "frames/f_095.webp", "frames/f_096.webp", "frames/f_097.webp", "frames/f_098.webp", "frames/f_099.webp", "frames/f_100.webp", "frames/f_101.webp", "frames/f_102.webp", "frames/f_103.webp", "frames/f_104.webp", "frames/f_105.webp", "frames/f_106.webp", "frames/f_107.webp", "frames/f_108.webp", "frames/f_109.webp", "frames/f_110.webp", "frames/f_111.webp", "frames/f_112.webp", "frames/f_113.webp", "frames/f_114.webp", "frames/f_115.webp", "frames/f_116.webp", "frames/f_117.webp", "frames/f_118.webp", "frames/f_119.webp", "frames/f_120.webp", "frames/f_121.webp", "frames/f_122.webp", "frames/f_123.webp", "frames/f_124.webp", "frames/f_125.webp", "frames/f_126.webp", "frames/f_127.webp", "frames/f_128.webp", "frames/f_129.webp", "frames/f_130.webp", "frames/f_131.webp", "frames/f_132.webp", "frames/f_133.webp", "frames/f_134.webp", "frames/f_135.webp", "frames/f_136.webp", "frames/f_137.webp", "frames/f_138.webp", "frames/f_139.webp", "frames/f_140.webp", "frames/f_141.webp", "frames/f_142.webp", "frames/f_143.webp", "frames/f_144.webp", "frames/f_145.webp", "frames/f_146.webp", "frames/f_147.webp", "frames/f_148.webp", "frames/f_149.webp", "frames/f_150.webp"];</script>
+<script>var FR=["frames/f_001.webp", "frames/f_002.webp", "frames/f_003.webp", "frames/f_004.webp", "frames/f_005.webp", "frames/f_006.webp", "frames/f_007.webp", "frames/f_008.webp", "frames/f_009.webp", "frames/f_010.webp", "frames/f_011.webp", "frames/f_012.webp", "frames/f_013.webp", "frames/f_014.webp", "frames/f_015.webp", "frames/f_016.webp", "frames/f_017.webp", "frames/f_018.webp", "frames/f_019.webp", "frames/f_020.webp", "frames/f_021.webp", "frames/f_022.webp", "frames/f_023.webp", "frames/f_024.webp", "frames/f_025.webp", "frames/f_026.webp", "frames/f_027.webp", "frames/f_028.webp", "frames/f_029.webp", "frames/f_030.webp", "frames/f_031.webp", "frames/f_032.webp", "frames/f_033.webp", "frames/f_034.webp", "frames/f_035.webp", "frames/f_036.webp", "frames/f_037.webp", "frames/f_038.webp", "frames/f_039.webp", "frames/f_040.webp", "frames/f_041.webp", "frames/f_042.webp", "frames/f_043.webp", "frames/f_044.webp", "frames/f_045.webp", "frames/f_046.webp", "frames/f_047.webp", "frames/f_048.webp", "frames/f_049.webp", "frames/f_050.webp", "frames/f_051.webp", "frames/f_052.webp", "frames/f_053.webp", "frames/f_054.webp", "frames/f_055.webp", "frames/f_056.webp", "frames/f_057.webp", "frames/f_058.webp", "frames/f_059.webp", "frames/f_060.webp", "frames/f_061.webp", "frames/f_062.webp", "frames/f_063.webp", "frames/f_064.webp", "frames/f_065.webp", "frames/f_066.webp", "frames/f_067.webp", "frames/f_068.webp", "frames/f_069.webp", "frames/f_070.webp", "frames/f_071.webp", "frames/f_072.webp", "frames/f_073.webp", "frames/f_074.webp", "frames/f_075.webp", "frames/f_076.webp", "frames/f_077.webp", "frames/f_078.webp", "frames/f_079.webp", "frames/f_080.webp", "frames/f_081.webp", "frames/f_082.webp", "frames/f_083.webp", "frames/f_084.webp", "frames/f_085.webp", "frames/f_086.webp", "frames/f_087.webp", "frames/f_088.webp", "frames/f_089.webp", "frames/f_090.webp", "frames/f_091.webp", "frames/f_092.webp", "frames/f_093.webp", "frames/f_094.webp", "frames/f_095.webp", "frames/f_096.webp", "frames/f_097.webp", "frames/f_098.webp", "frames/f_099.webp", "frames/f_100.webp", "frames/f_101.webp", "frames/f_102.webp", "frames/f_103.webp", "frames/f_104.webp", "frames/f_105.webp", "frames/f_106.webp", "frames/f_107.webp", "frames/f_108.webp", "frames/f_109.webp", "frames/f_110.webp", "frames/f_111.webp", "frames/f_112.webp", "frames/f_113.webp", "frames/f_114.webp", "frames/f_115.webp", "frames/f_116.webp", "frames/f_117.webp", "frames/f_118.webp", "frames/f_119.webp", "frames/f_120.webp", "frames/f_121.webp", "frames/f_122.webp", "frames/f_123.webp", "frames/f_124.webp", "frames/f_125.webp", "frames/f_126.webp", "frames/f_127.webp", "frames/f_128.webp", "frames/f_129.webp", "frames/f_130.webp", "frames/f_131.webp", "frames/f_132.webp", "frames/f_133.webp", "frames/f_134.webp", "frames/f_135.webp", "frames/f_136.webp", "frames/f_137.webp", "frames/f_138.webp", "frames/f_139.webp", "frames/f_140.webp", "frames/f_141.webp", "frames/f_142.webp", "frames/f_143.webp", "frames/f_144.webp", "frames/f_145.webp", "frames/f_146.webp", "frames/f_147.webp", "frames/f_148.webp", "frames/f_149.webp", "frames/f_150.webp", "frames/f_151.webp", "frames/f_152.webp", "frames/f_153.webp", "frames/f_154.webp", "frames/f_155.webp", "frames/f_156.webp", "frames/f_157.webp", "frames/f_158.webp", "frames/f_159.webp", "frames/f_160.webp", "frames/f_161.webp", "frames/f_162.webp", "frames/f_163.webp", "frames/f_164.webp", "frames/f_165.webp", "frames/f_166.webp", "frames/f_167.webp", "frames/f_168.webp", "frames/f_169.webp", "frames/f_170.webp", "frames/f_171.webp", "frames/f_172.webp", "frames/f_173.webp", "frames/f_174.webp", "frames/f_175.webp", "frames/f_176.webp", "frames/f_177.webp", "frames/f_178.webp", "frames/f_179.webp", "frames/f_180.webp", "frames/f_181.webp", "frames/f_182.webp", "frames/f_183.webp", "frames/f_184.webp", "frames/f_185.webp", "frames/f_186.webp", "frames/f_187.webp", "frames/f_188.webp", "frames/f_189.webp", "frames/f_190.webp", "frames/f_191.webp", "frames/f_192.webp", "frames/f_193.webp", "frames/f_194.webp", "frames/f_195.webp", "frames/f_196.webp", "frames/f_197.webp", "frames/f_198.webp", "frames/f_199.webp", "frames/f_200.webp", "frames/f_201.webp", "frames/f_202.webp", "frames/f_203.webp", "frames/f_204.webp", "frames/f_205.webp", "frames/f_206.webp", "frames/f_207.webp", "frames/f_208.webp", "frames/f_209.webp", "frames/f_210.webp", "frames/f_211.webp", "frames/f_212.webp", "frames/f_213.webp", "frames/f_214.webp", "frames/f_215.webp", "frames/f_216.webp", "frames/f_217.webp", "frames/f_218.webp", "frames/f_219.webp", "frames/f_220.webp", "frames/f_221.webp", "frames/f_222.webp", "frames/f_223.webp", "frames/f_224.webp", "frames/f_225.webp", "frames/f_226.webp", "frames/f_227.webp", "frames/f_228.webp", "frames/f_229.webp", "frames/f_230.webp", "frames/f_231.webp", "frames/f_232.webp", "frames/f_233.webp", "frames/f_234.webp", "frames/f_235.webp", "frames/f_236.webp", "frames/f_237.webp", "frames/f_238.webp", "frames/f_239.webp", "frames/f_240.webp"];</script>
 <script>
 (function(){
-var N=FR.length,imgs=new Array(N),done=0,cv=document.getElementById('c'),cx=cv.getContext('2d'),
-world=document.getElementById('world'),portal=document.getElementById('portal'),
-slabs=[].slice.call(document.querySelectorAll('.slab')),hint=document.getElementById('hint'),
-reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=0,tgt=0,mx=0,my=0,smx=0,smy=0,W,H,ready=false;
-function size(){var d=Math.min(devicePixelRatio||1,1.5);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d}
+var N=FR.length,imgs=[],ok=[],cv=document.getElementById('c'),cx=cv.getContext('2d'),
+portal=document.getElementById('portal'),slabs=[].slice.call(document.querySelectorAll('.slab')),hint=document.getElementById('hint'),
+reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=0,tgt=0,W,H,ready=false,dirty=true,last=-1;
+function size(){var d=Math.min(devicePixelRatio||1,2);W=cv.width=Math.round(innerWidth*d);H=cv.height=Math.round(innerHeight*d);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';dirty=true}
 addEventListener('resize',size);size();
+function put(im,al){var s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.globalAlpha=al;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
 function draw(p){
- var f=p*(N-1),i=Math.floor(f),t=f-i,a=imgs[i],b=imgs[Math.min(i+1,N-1)];
- if(!a||!a.naturalWidth)return;
- function put(im,al){var s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.globalAlpha=al;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
- put(a,1);if(t>.01&&b&&b.naturalWidth)put(b,t);cx.globalAlpha=1}
+ var f=p*(N-1),i=Math.floor(f),lo=i,hi=Math.min(i+1,N-1);
+ while(lo>0&&!ok[lo])lo--;while(hi<N-1&&!ok[hi])hi++;
+ if(!ok[lo])lo=hi;if(!ok[hi])hi=lo;if(!ok[lo])return;
+ var t=hi>lo?Math.min(1,Math.max(0,(f-lo)/(hi-lo))):0;
+ put(imgs[lo],1);if(t>.02&&hi!==lo)put(imgs[hi],t);cx.globalAlpha=1}
 function clamp(x){return x<0?0:x>1?1:x}
 function loop(){
  var max=document.documentElement.scrollHeight-innerHeight;tgt=max>0?clamp(scrollY/max):0;
- cur=reduce?tgt:cur+(tgt-cur)*.08;if(Math.abs(tgt-cur)<.0002)cur=tgt;
- smx+=(mx-smx)*.06;smy+=(my-smy)*.06;
- if(ready){draw(cur);
-  var dolly=Math.sin(cur*Math.PI)*60;
-  world.style.transform='translateZ('+dolly+'px) rotateY('+(smx*3.2).toFixed(2)+'deg) rotateX('+(-smy*2.2).toFixed(2)+'deg) scale(1.06)';
+ cur=reduce?tgt:cur+(tgt-cur)*.1;if(Math.abs(tgt-cur)<.0002)cur=tgt;
+ if(ready){
+  if(dirty||cur!==last){draw(cur);last=cur;dirty=false}
   var q=clamp((cur-.04)/.3);portal.style.opacity=q>0&&q<1?Math.sin(q*Math.PI).toFixed(3):0;
   portal.style.transform='translate(-50%,-50%) translateZ('+(-900+q*1500).toFixed(0)+'px)';
   slabs.forEach(function(s){var a=+s.dataset.a,b=+s.dataset.b,fd=.025,o=0,z=0,r=0;
@@ -65,11 +64,15 @@ function loop(){
    s.style.opacity=o.toFixed(3);s.style.transform='translate3d(0,0,'+z.toFixed(0)+'px) rotateY('+r.toFixed(1)+'deg)'});
   hint.style.opacity=cur<.02?1:0}
  requestAnimationFrame(loop)}
-addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-FR.forEach(function(src,i){var im=new Image();im.onload=im.onerror=function(){done++;var pc=Math.round(done/N*100);
- document.getElementById('bf').style.width=pc+'%';document.getElementById('lp').textContent='Loading the studio… '+pc+'%';
- if(done===N){ready=true;scrollTo(0,0);var l=document.getElementById('load');l.style.opacity=0;setTimeout(function(){l.style.display='none'},700)}};
- im.src=src;imgs[i]=im});
+var order=[],seen={},first=0,firstDone=0;
+[8,4,2,1].forEach(function(st){for(var i=0;i<N;i+=st){if(!seen[i]){seen[i]=1;order.push(i);if(st===8)first++}}});
+if(!seen[N-1]){order.splice(first,0,N-1);first++}
+order.forEach(function(i,n){var im=new Image();im.decoding='async';
+ im.onload=function(){ok[i]=true;dirty=true;if(n<first){firstDone++;var pc=Math.round(firstDone/first*100);
+  document.getElementById('bf').style.width=pc+'%';document.getElementById('lp').textContent='Loading the studio… '+pc+'%';
+  if(firstDone===first){ready=true;scrollTo(0,0);var l=document.getElementById('load');l.style.opacity=0;setTimeout(function(){l.style.display='none'},700)}}};
+ im.onerror=function(){if(n<first){first--;}};
+ im.src=FR[i];imgs[i]=im});
 requestAnimationFrame(loop);
 })();
 </script></body></html>

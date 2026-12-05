@@ -14,7 +14,6 @@ body{height:1100vh;background:var(--ink);color:var(--bone);font-family:'DM Sans'
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--ink);pointer-events:none}
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(7,11,26,.75) 100%)}
 .portal{position:absolute;left:50%;top:50%;width:46vw;height:30vw;max-height:60vh;border:2px solid var(--lime);border-radius:4px;box-shadow:0 0 40px rgba(200,240,106,.35),inset 0 0 40px rgba(200,240,106,.15);transform:translate(-50%,-50%) translateZ(0);opacity:0;pointer-events:none}
-.dot{position:absolute;left:50%;top:50%;border-radius:50%;background:var(--lime);box-shadow:0 0 12px 2px rgba(200,240,106,.7);pointer-events:none;opacity:0;will-change:transform,opacity}
 .slab{position:absolute;left:clamp(16px,5vw,72px);bottom:calc(clamp(24px,9vh,90px) + env(safe-area-inset-bottom,0px));max-width:min(420px,calc(100vw - 32px));padding:22px 26px;background:rgba(10,14,32,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(200,240,106,.35);border-left:4px solid var(--lime);opacity:0;transform-origin:left center;will-change:transform,opacity;pointer-events:none}
 .slab h2{font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:clamp(24px,3.6vw,44px);line-height:1.05;letter-spacing:-.01em;color:var(--lime)}
 .slab p{margin-top:10px;font-size:clamp(15px,1.4vw,18px);line-height:1.5;color:var(--bone)}
@@ -29,7 +28,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:
 </style></head><body>
 <div class="load" id="load"><b>REVERE</b><div class="bar"><div id="bf"></div></div><span id="lp">Loading the studio… 0%</span></div>
 <div class="stage" id="stage"><video id="v" muted playsinline preload="auto" tabindex="-1" disablepictureinpicture></video><div class="vig"></div><div class="world" id="world">
-<div class="portal" id="portal"></div><div id="fx"></div>
+<div class="portal" id="portal"></div>
 <section class="slab" data-a=".00" data-b=".13"><h2>Step inside the garage.</h2><p>Scroll to roll up the shutter and walk the studio floor.</p></section>
 <section class="slab" data-a=".35" data-b=".47"><h2>Come on in.</h2><p>Every wall here is a project we built for a client.</p></section>
 <section class="slab" data-a=".51" data-b=".65"><h2>Experiences</h2><p>Live activations and brand moments people line up for.</p></section>
@@ -37,27 +36,28 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:
 <section class="slab" data-a=".84" data-b="1.01"><h2>Build</h2><p>Custom fabrication that turns the idea into an object you can hold.</p></section>
 </div></div>
 <div class="hint" id="hint"><span>Scroll to enter</span><i></i></div>
-<script>var SRC="video.mp4";</script>
+<script>var SRC_LO="video-lo.mp4",SRC_HI="video.mp4";</script>
 <script>
 (function(){
 var v=document.getElementById('v'),portal=document.getElementById('portal'),slabs=[].slice.call(document.querySelectorAll('.slab')),hint=document.getElementById('hint'),
-reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=0,tgt=0,dur=30,ready=false,lastT=0,dots=[];
+reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=0,tgt=0,dur=30,ready=false,lastT=0;
 function clamp(x){return x<0?0:x>1?1:x}
 function prog(pc){document.getElementById('bf').style.width=pc+'%';document.getElementById('lp').textContent='Loading the studio… '+pc+'%'}
 function show(){if(ready)return;ready=true;dur=v.duration||30;v.currentTime=0;scrollTo(0,0);var l=document.getElementById('load');l.style.opacity=0;setTimeout(function(){l.style.display='none'},700)}
 v.addEventListener('loadeddata',show);
-function direct(){v.src=SRC;v.load()}
-fetch(SRC).then(function(r){
- var total=+r.headers.get('content-length')||0,got=0,parts=[];
- if(!r.body||!r.body.getReader)return r.blob();
- var rd=r.body.getReader();
- return (function pump(){return rd.read().then(function(x){
-  if(x.done)return new Blob(parts,{type:'video/mp4'});
-  parts.push(x.value);got+=x.value.length;if(total)prog(Math.min(99,Math.round(got/total*100)));return pump()})})();
-}).then(function(b){v.src=URL.createObjectURL(b);v.load()}).catch(direct);
-var fx=document.getElementById('fx');
-for(var k=0;k<34;k++){var d=document.createElement('i');d.className='dot';var sz=2+Math.random()*3;d.style.width=d.style.height=sz+'px';fx.appendChild(d);
- dots.push({e:d,x:(Math.random()<.5?-1:1)*(.2+Math.random()*.45),y:(Math.random()-.5)*.9,b:Math.random()*2400})}
+var hd={};
+function grab(url,onp,ok,err){fetch(url).then(function(r){var total=+r.headers.get('content-length')||0,got=0,parts=[];
+ if(!r.body||!r.body.getReader)return r.blob();var rd=r.body.getReader();
+ return (function pump(){return rd.read().then(function(x){if(x.done)return new Blob(parts,{type:'video/mp4'});
+  parts.push(x.value);got+=x.value.length;if(total)onp(Math.min(99,Math.round(got/total*100)));return pump()})})();
+}).then(function(b){ok(URL.createObjectURL(b))}).catch(err)}
+function swap(u){var n=document.createElement('video');n.muted=true;n.playsInline=true;n.preload='auto';n.setAttribute('muted','');n.setAttribute('playsinline','');n.disablePictureInPicture=true;
+ v.parentNode.insertBefore(n,v.nextSibling);
+ function done(){if(n.parentNode&&v.parentNode){v.parentNode.removeChild(v);v=n;hd.textContent=''}}
+ n.addEventListener('loadeddata',function(){var t=v.currentTime;if(Math.abs(n.currentTime-t)<.001)done();else{n.addEventListener('seeked',done,{once:true});n.currentTime=t}});
+ n.src=u;n.load()}
+grab(SRC_LO,prog,function(u){v.src=u;v.load()},function(){v.src=SRC_LO;v.load()});
+if(typeof SRC_HI!=='undefined')grab(SRC_HI,function(pc){hd.textContent='HD '+pc+'%'},swap,function(){hd.textContent=''});
 function loop(now){var dt=Math.min(.05,((now||0)-lastT)/1000);lastT=now||0;
  var max=document.documentElement.scrollHeight-innerHeight;tgt=max>0?clamp(scrollY/max):0;
  cur=reduce?tgt:cur+(tgt-cur)*(1-Math.exp(-dt*7));if(Math.abs(tgt-cur)<.0003)cur=tgt;
@@ -69,8 +69,6 @@ function loop(now){var dt=Math.min(.05,((now||0)-lastT)/1000);lastT=now||0;
   slabs.forEach(function(s){var a=+s.dataset.a,b=+s.dataset.b,fd=.025,o=0,z=0,r=0;
    if(cur>=a-fd&&cur<=b+fd){if(cur<a){var u=(cur-(a-fd))/fd;o=u;z=-300*(1-u);r=28*(1-u)}else if(cur>b){var u2=(cur-b)/fd;o=1-u2;z=240*u2;r=-24*u2}else{o=1}}
    s.style.opacity=o.toFixed(3);s.style.transform='translate3d(0,0,'+z.toFixed(0)+'px) rotateY('+r.toFixed(1)+'deg)'});
-  dots.forEach(function(p){var zz=((p.b+cur*5200)%2400)-1800,o=clamp((zz+1800)/500)*clamp((450-zz)/250)*.85;
-   p.e.style.opacity=o.toFixed(2);p.e.style.transform='translate3d('+(p.x*innerWidth).toFixed(0)+'px,'+(p.y*innerHeight).toFixed(0)+'px,'+zz.toFixed(0)+'px)'});
   hint.style.opacity=cur<.02?1:0}
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);

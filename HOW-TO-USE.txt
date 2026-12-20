@@ -1,0 +1,10 @@
+REVERE update
+
+Copy ALL files from this zip into the client's REVERE_GSAP_Scroll folder (the one with frames/, gsap.min.js, ScrollTrigger.min.js), replacing existing files.
+
+Pages:   index.html (studio, with Explore Experiences button), experiences.html, resources.html
+Shared:  brand.css, garage.css, garage.js
+Assets:  assets/logos/*.svg (wordmark, symbol, initials in green/white/black), assets/REVERE-Brand-Identity-Guidelines.pdf
+Fonts:   put PP Formula woff2 files in fonts/ (names in fonts/README.txt). Until then Anton + Poppins are used.
+
+Preview locally from inside the folder:  python3 -m http.server 8000   then open http://localhost:8000

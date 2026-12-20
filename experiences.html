@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Experiences — REVERE®</title>
+<meta name="description" content="Brainstorm to breathtaking. REVERE concepts, renders, makes, executes and recaps live event experiences.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html{background:#000}
+body{background:#000;color:var(--white);font:400 clamp(15px,1.25vw,18px)/1.6 var(--body);overflow-x:hidden}
+img,video{display:block;max-width:100%}a{color:inherit}
+h1,h2,h3{font:400 1em/.9 var(--display);text-transform:uppercase}
+.wm{fill:currentColor;display:block}
+.bar{position:fixed;inset:0 0 auto;z-index:40;height:calc(64px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(20px,3vw) 0;background:#000;display:flex;justify-content:space-between;align-items:center;color:var(--green)}
+.bar .wm{height:20px;width:auto;aspect-ratio:1752/311}
+.bar nav{display:flex;gap:clamp(14px,2.6vw,40px);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--white)}
+.bar a{text-decoration:none}.bar nav a:hover,.bar nav a[aria-current]{color:var(--green)}
+.hero{height:100svh;position:relative;overflow:hidden;padding-top:64px}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#0009)}
+.hero h1{position:absolute;z-index:2;left:0;bottom:-.1em;width:100%;text-align:center;font-size:clamp(70px,19.5vw,420px);line-height:.82;color:#fff;white-space:nowrap}
+.show{position:relative;background:#000}
+.slide{position:relative;height:100svh;overflow:hidden;isolation:isolate;color:#fff;background:#111}
+.slide .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,transparent 35%,transparent 55%,#000b)}
+.slide>*:not(.bg){position:absolute;z-index:2}
+.slide .hd{left:max(20px,3vw);top:calc(64px + 5vh);max-width:80vw}
+.slide .cat{display:block;color:var(--green);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.4vh}
+.slide h2{font-size:clamp(40px,7.4vw,140px)}
+.slide .cnt{right:max(20px,3vw);top:calc(64px + 5vh);font:400 clamp(18px,1.8vw,28px)/1 var(--display);letter-spacing:.04em}
+.slide .tag{left:max(20px,3vw);bottom:6vh;max-width:min(560px,70vw);font-size:clamp(16px,1.6vw,24px);line-height:1.35}
+.go{right:max(20px,3vw);bottom:6vh;width:clamp(52px,5vw,76px);aspect-ratio:1;border-radius:50%;background:var(--green);color:#000;display:grid;place-items:center;text-decoration:none;font-size:26px;transition:transform .3s,background .3s}
+.go:hover{transform:scale(1.12);background:var(--teal)}
+.anim .show{height:100svh}
+.anim .slide{position:absolute;inset:0}
+.about{background:var(--green);color:#000;padding:16vh max(20px,3vw) 12vh;display:grid;gap:7vh;justify-items:start}
+.about p{font:500 clamp(26px,3.7vw,64px)/1.15 var(--body);max-width:24ch;letter-spacing:-.01em}
+.about .go{position:static;background:#000;color:var(--green)}.about .go:hover{background:var(--purple);color:#fff}
+.work{padding:12vh max(20px,3vw);background:var(--white);color:#000}
+.work h2{font-size:clamp(34px,4vw,70px);margin-bottom:4vh;color:var(--purple)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:3.2vh 0;border-top:2px solid #000;text-decoration:none;transition:padding .3s,color .3s}
+.row:last-child{border-bottom:2px solid #000}.row:hover{padding-left:2vw;color:var(--purple)}
+.row b{font:400 clamp(28px,5vw,88px)/.95 var(--display);text-transform:uppercase}
+.row span{font-size:14px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+footer{background:#000;color:var(--white);padding:14vh 0 0;overflow:hidden}
+footer .in{padding:0 max(20px,3vw);display:grid;gap:6vh;justify-items:start}
+footer h2{font-size:clamp(40px,7vw,130px);max-width:16ch;color:var(--green)}
+footer .cols{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;font-size:14px;padding-top:4vh;border-top:1px solid #333}
+footer .cols a{display:block;text-decoration:none}footer .cols a:hover{color:var(--green)}
+footer .big{color:var(--green);margin:8vh 0 0 -2.2vw;width:106vw;height:auto;aspect-ratio:1752/311;transform:translateY(12%)}
+@media(max-width:760px){.bar nav a:not([aria-current]):not(:last-child){display:none}.slide .cnt{top:auto;bottom:calc(6vh + 70px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rv" viewBox="50 719 1752 311"><path d="M 317.824219 902.691406 C 315.191406 909.785156 311.304688 916.246094 306.160156 922.078125 C 301.011719 927.910156 294.835938 932.945312 287.628906 937.175781 C 280.421875 941.414062 272.238281 944.671875 263.09375 946.957031 L 330.007812 1030 L 258.632812 1030 L 198.238281 952.101562 L 114.511719 952.101562 L 114.511719 1030 L 50 1030 L 50 806.609375 L 230.839844 806.609375 C 243.878906 806.609375 255.941406 808.101562 267.039062 811.074219 C 278.132812 814.046875 287.800781 818.679688 296.035156 824.96875 C 304.269531 831.261719 310.617188 838.925781 315.078125 847.960938 C 319.539062 857 321.773438 867.691406 321.773438 880.042969 C 321.773438 888.054688 320.453125 895.601562 317.824219 902.691406 M 114.511719 853.28125 L 114.511719 906.808594 L 223.289062 906.808594 C 228.78125 906.808594 233.636719 906.179688 237.871094 904.921875 C 242.105469 903.667969 245.648438 901.953125 248.511719 899.777344 C 251.367188 897.605469 253.539062 894.796875 255.027344 891.367188 C 256.515625 887.9375 257.261719 884.160156 257.261719 880.042969 C 257.261719 875.699219 256.515625 871.867188 255.027344 868.546875 C 253.539062 865.234375 251.367188 862.429688 248.511719 860.140625 C 245.648438 857.855469 242.105469 856.140625 237.871094 854.996094 C 233.636719 853.851562 228.890625 853.28125 223.632812 853.28125 Z M 114.511719 853.28125 "/><path d="M 357.800781 806.609375 L 597.660156 806.609375 L 597.660156 853.28125 L 421.96875 853.28125 L 421.96875 889.652344 L 541.382812 889.652344 L 541.382812 936.664062 L 421.96875 936.664062 L 421.96875 982.984375 L 602.117188 982.984375 L 602.117188 1030 L 357.800781 1030 Z M 357.800781 806.609375 "/><path d="M 979.925781 718.917969 L 1219.785156 718.917969 L 1219.785156 765.589844 L 1044.09375 765.589844 L 1044.09375 801.960938 L 1163.507812 801.960938 L 1163.507812 848.972656 L 1044.09375 848.972656 L 1044.09375 895.292969 L 1224.242188 895.292969 L 1224.242188 942.304688 L 979.925781 942.304688 Z M 979.925781 718.917969 "/><path d="M 1518.144531 815 C 1515.507812 822.09375 1511.621094 828.554688 1506.476562 834.386719 C 1501.328125 840.21875 1495.152344 845.253906 1487.945312 849.484375 C 1480.738281 853.722656 1472.558594 856.980469 1463.410156 859.265625 L 1530.324219 942.308594 L 1458.949219 942.308594 L 1398.554688 864.410156 L 1314.828125 864.410156 L 1314.828125 942.308594 L 1250.320312 942.308594 L 1250.320312 718.917969 L 1431.15625 718.917969 C 1444.195312 718.917969 1456.257812 720.410156 1467.355469 723.382812 C 1478.449219 726.355469 1488.117188 730.988281 1496.351562 737.277344 C 1504.589844 743.570312 1510.9375 751.234375 1515.398438 760.269531 C 1519.859375 769.304688 1522.085938 780 1522.085938 792.351562 C 1522.085938 800.363281 1520.769531 807.910156 1518.144531 815 M 1314.828125 765.585938 L 1314.828125 819.117188 L 1423.605469 819.117188 C 1429.097656 819.117188 1433.957031 818.492188 1438.191406 817.230469 C 1442.421875 815.976562 1445.964844 814.261719 1448.828125 812.085938 C 1451.6875 809.914062 1453.855469 807.105469 1455.347656 803.675781 C 1456.832031 800.246094 1457.574219 796.46875 1457.574219 792.351562 C 1457.574219 788.007812 1456.832031 784.171875 1455.347656 780.855469 C 1453.855469 777.542969 1451.6875 774.738281 1448.828125 772.449219 C 1445.964844 770.164062 1442.421875 768.449219 1438.191406 767.304688 C 1433.957031 766.160156 1429.207031 765.585938 1423.949219 765.585938 Z M 1314.828125 765.585938 "/><path d="M 1558.117188 718.917969 L 1797.976562 718.917969 L 1797.976562 765.589844 L 1622.285156 765.589844 L 1622.285156 801.960938 L 1741.699219 801.960938 L 1741.699219 848.972656 L 1622.285156 848.972656 L 1622.285156 895.292969 L 1802.4375 895.292969 L 1802.4375 942.304688 L 1558.117188 942.304688 Z M 1558.117188 718.917969 "/><path d="M 820.40625 942.304688 L 759.621094 942.304688 L 891.3125 718.917969 L 952.097656 718.917969 Z M 820.40625 942.304688 "/><path d="M 750.566406 1030 L 811.351562 1030 L 679.660156 806.609375 L 618.875 806.609375 Z M 750.566406 1030 "/></symbol></svg>
+<header class="bar"><a href="index.html" aria-label="REVERE studio"><svg class="wm" viewBox="0 0 1752 311"><use href="#rv"/></svg></a>
+<nav aria-label="Main"><a href="index.html">Studio</a><a href="experiences.html" aria-current="page">Experiences</a><a href="resources.html">Resources</a><a href="https://www.experiencerevere.com/work">Work</a><a href="https://www.experiencerevere.com/about">About</a><a href="https://www.experiencerevere.com/contact-us">Contact</a></nav></header>
+<main>
+<section class="hero"><video autoplay muted loop playsinline preload="metadata" src="https://cdn.prod.website-files.com/66d07114afb306ac1238080c%2F67ce10bc49caa92b0c7a2e65_REVERE_2025_Sizzle_FINAL_small_v2-transcode.mp4"></video><h1>Experiences</h1></section>
+<section class="show" id="show" aria-label="Featured experiences"></section>
+<section class="about"><p>REVERE is a live experience agency transforming ordinary events into extraordinary experiences, creating unforgettable moments that leave a lasting impact.</p><a class="go" href="https://www.experiencerevere.com/about" aria-label="About REVERE">&rarr;</a></section>
+<section class="work"><h2>Recent work</h2>
+<a class="row" href="https://www.experiencerevere.com/work/fanduel-home-run-jar-mlb"><b>FanDuel / Home Run Jar</b><span>Oct 12 &ndash; 19, 2026 &rarr;</span></a>
+<a class="row" href="https://www.experiencerevere.com/work/veefriends-2026-tour"><b>VeeFriends / 2026 Tour</b><span>Jul &ndash; Oct, 2026 &rarr;</span></a>
+<a class="row" href="https://www.experiencerevere.com/work/under-armour-mlb-all-star"><b>Under Armour / MLB All-Star</b><span>Jun 10 &ndash; 13, 2026 &rarr;</span></a></section>
+</main>
+<footer><div class="in"><h2>Transforming fleeting moments into infinite experiences.</h2><a class="btn-tag" href="https://www.experiencerevere.com/contact-us">Let&rsquo;s chat</a>
+<div class="cols"><div>&copy; 2026 Revere<br>All rights reserved.</div><div><a href="https://www.experiencerevere.com/work">Work</a><a href="https://www.experiencerevere.com/about">About</a><a href="https://www.experiencerevere.com/services">Services</a></div><div><a href="mailto:info@ExperienceRevere.com">info@ExperienceRevere.com</a><a href="https://www.instagram.com/experiencerevere/">Instagram</a><a href="https://www.linkedin.com/company/revere-agency/">LinkedIn</a></div></div></div>
+<svg class="wm big" viewBox="0 0 1752 311" aria-hidden="true"><use href="#rv"/></svg></footer>
+<script defer src="gsap.min.js"></script><script defer src="ScrollTrigger.min.js"></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const A='https://cdn.prod.website-files.com/66d07114afb306ac1238081c/',C='https://cdn.prod.website-files.com/66d07114afb306ac1238080c/';
+const D=[
+['Concept','Set the vibe','Establishing the budgetary and operational parameters for project deliverables.',A+'670014ff674f26fe132fcc69_Bruno_Pinky_Ring.jpeg'],
+['Render','Model the moment','Developing visual models of the creative and design elements for alignment prior to production.',A+'66ffa4151ff96991e481a1d8_Portal_rendering%20Large.jpeg'],
+['Bring to life','Make it real','Transforming the visual designs to tangible, functional assets.',A+'670198c8fbc81888e4495060_VeeCon_Carousel_Execution_02%20Large.jpeg'],
+['Execute','Deliver the experience','Engage the audience and create meaningful connections, ensuring each moment resonates and inspires.',A+'66fef2ef0cfb1e267d759c25_PPG_Portal%20Large.jpeg'],
+['Recap','Lock in history','Transform a fleeting moment into an infinite experience.',A+'670826b1c818bab8336d5115_VeeCon_REVERE%20Edit%20100824a-3.gif'],
+['Projects / Rendering','2023 National Championship','From the projects chronology.',C+'66d07114afb306ac12380839_Rectangle%2060.avif'],
+['Projects / Activation','CFP Pregame Lounge','Pregame lounge, January 2024.',A+'6708296048033a04831ee4cb_2024-01-08%20Revere%20CFP%20pregame%20lounge%20v2-2.gif'],
+['Projects / Client','Intuit Dome','A wide look at the experience.',A+'67082786be09991f1117c113_REVERE_INTUIT%20DOME_WIDE_V3_082124.gif']];
+const L=['https://www.experiencerevere.com/contact-us','https://www.experiencerevere.com/contact-us','https://www.experiencerevere.com/contact-us','https://www.experiencerevere.com/contact-us','https://www.experiencerevere.com/contact-us','https://www.experiencerevere.com/work','https://www.experiencerevere.com/work','https://www.experiencerevere.com/work'];
+document.getElementById('show').innerHTML=D.map((d,i)=>`<article class="slide"><img class="bg" src="${d[3]}" alt="" ${i?'loading="lazy"':''}><div class="hd"><span class="cat">${d[0]}</span><h2>${d[1]}</h2></div><span class="cnt">0${i+1} / 08</span><p class="tag">${d[2]}</p><a class="go" href="${L[i]}" aria-label="${d[1]}">&rarr;</a></article>`).join('');
+if(!window.gsap||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.documentElement.classList.add('anim');gsap.registerPlugin(ScrollTrigger);
+gsap.from('.hero h1',{yPercent:40,opacity:0,duration:1.2,ease:'power4.out'});
+gsap.to('.hero h1',{yPercent:-30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero video',{scale:1.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+const sl=gsap.utils.toArray('.slide'),tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#show',start:'top top',end:'+=1000%',pin:true,scrub:.7}});
+sl.forEach((s,i)=>{const bg=s.querySelector('.bg'),tx=s.querySelectorAll('.hd,.tag,.cnt,.go');
+ if(i){gsap.set(s,{clipPath:'inset(100% 0 0 0)'});const t=(i-1)*1.5;
+  tl.to(s,{clipPath:'inset(0% 0 0 0)',duration:1},t).fromTo(bg,{scale:1.35,yPercent:12},{scale:1.05,yPercent:0,duration:1},t)
+    .fromTo(tx,{y:60,opacity:0},{y:0,opacity:1,stagger:.05,duration:.6},t+.4).to(sl[i-1].querySelector('.bg'),{yPercent:-12,duration:1},t)}
+ else tl.fromTo(bg,{scale:1.1},{scale:1.05,duration:1},0)});
+tl.to({},{duration:.5});
+});
+</script>
+</body>
+</html>

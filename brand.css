@@ -1,0 +1,8 @@
+/* REVERE brand tokens (Identity Guidelines v1.0). */
+@font-face{font-family:'PP Formula Condensed Black';src:url(fonts/PPFormula-CondensedBlack.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'PP Formula';src:url(fonts/PPFormula-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--black:#000;--green:#b2ff85;--teal:#1ae3d4;--purple:#614aff;--white:#f1f1f1;
+--display:'PP Formula Condensed Black','Anton',Impact,sans-serif;--body:'PP Formula','Poppins',system-ui,sans-serif}
+/* Key Signifier shape, used for buttons. */
+.btn-tag{display:inline-flex;align-items:center;gap:12px;font:400 clamp(16px,1.5vw,22px)/1 var(--display);text-transform:uppercase;letter-spacing:.03em;color:#000;background:var(--green);padding:18px 46px 18px 54px;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);text-decoration:none;transition:background .25s}
+.btn-tag:hover,.btn-tag:focus-visible{background:var(--teal);outline:0}
